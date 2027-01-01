@@ -212,13 +212,13 @@
 <script>
 // The whole question bank (about 3 MB) is only needed for Hard Question Bank sets; a practice module is one small
 // file, rw/<module key>.js, loaded below by RWFix.load. Written in during parsing so it still loads before the scripts below.
-if (new URLSearchParams(location.search).get('test') === 'hard') document.write('<script src="questionbank.js?v=2"><\/script>');
+if (new URLSearchParams(location.search).get('test') === 'hard') document.write('<script src="questionbank.js?v=3"><\/script>');
 </script>
 <script src="rwgraphs.js?v=1"></script>
-<script src="past.js?v=2"></script>
+<script src="past.js?v=3"></script>
 <script src="hardbank.js?v=2"></script>
 <script src="rworder.js?v=2"></script>
-<script src="rwfixes.js?v=6"></script>
+<script src="rwfixes.js?v=7"></script>
 <script>(function(){ var p = new URLSearchParams(location.search); RWFix.load((p.get('test') || 'test01') + '_' + (p.get('module') || '1A')); })();</script>
 <script src="exam.js?v=1"></script>
 <script src="coach.js?v=1"></script>

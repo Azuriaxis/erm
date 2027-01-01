@@ -102,7 +102,7 @@
   var FIELDS = ['domain', 'skill', 'difficulty', 'context', 'passage', 'passage_lines', 'question', 'choices', 'underline', 'underline_segments'];
   function load(key) {
     if (typeof document === 'undefined' || !/^[a-z0-9-]+_[0-9A-Za-z]+$/.test(key || '')) return;
-    document.write('<script src="rw/' + key + '.js?v=2"><\/script>');
+    document.write('<script src="rw/' + key + '.js?v=3"><\/script>');
   }
   function overlay(qs, key) {
     var local = (typeof window !== 'undefined' && window.RW_DISPLAY && window.RW_DISPLAY[key]) || [];

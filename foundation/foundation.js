@@ -16,8 +16,8 @@
 
   // ── Config: paths are relative to the site root, where foundation.html lives ──
   var CFG = {
-    rwBank: ['questionbank.js?v=2', 'rwfixes.js?v=6'],
-    mathBank: ['math_modules.js?v=2', 'math_text.js?v=2', 'math_explain.js?v=2'],
+    rwBank: ['questionbank.js?v=3', 'rwfixes.js?v=7'],
+    mathBank: ['math_modules.js?v=3', 'math_text.js?v=3', 'math_explain.js?v=3'],
     desmos: 'https://www.desmos.com/api/v1.10/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6',
     mathImg: function (page) { return 'math_img/' + page + '.jpg'; },
     storeKey: 'sat-foundation-v1'
