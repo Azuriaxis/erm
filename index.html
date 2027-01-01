@@ -87,7 +87,7 @@
           <button class="btn-primary hero-btn" onclick="show('adaptive')">Take an adaptive test</button>
           <button class="btn-secondary hero-btn" onclick="show('drills')">Drill a skill</button>
         </div>
-        <ul class="hero-facts"><li>23 practice tests</li><li>5,029 questions</li><li>29 skills to drill</li></ul>
+        <ul class="hero-facts"><li>23 practice tests</li><li>6,765 questions</li><li>29 skills to drill</li></ul>
       </div>
       <div class="hero-side">
         <!-- A drawing of the test screen with a made-up sample question. Swap it for a real screenshot any time. -->
@@ -460,7 +460,7 @@
 </div>
 
 <script src="plan.js?v=3"></script>
-<script src="past.js?v=2"></script>
+<script src="past.js?v=3"></script>
 <script src="desmosdojo.js?v=1"></script>
 <script>
   let curSubj = 'math', curTestId = 'mathtest01', curLabel = 'Practice Test 1';
@@ -601,8 +601,8 @@
       open() {
         if (started) return;
         started = true;
-        Promise.all([typeof QUESTION_BANK === 'undefined' ? loadScript('questionbank.js?v=2') : null,
-                     typeof MATH_MODULES === 'undefined' ? loadScript('math_modules.js?v=2') : null])
+        Promise.all([typeof QUESTION_BANK === 'undefined' ? loadScript('questionbank.js?v=3') : null,
+                     typeof MATH_MODULES === 'undefined' ? loadScript('math_modules.js?v=3') : null])
           .then(() => typeof RWGraphs === 'undefined' ? loadScript('rwgraphs.js') : null) // so set lists match test.html
           .then(() => typeof HardBank === 'undefined' ? loadScript('hardbank.js?v=2') : null)
           .then(render);
@@ -636,19 +636,19 @@
 
   // ── Topical Drills (Reading & Writing, by skill) ───────────────
   const DRILL_TOPICS = [
-    { domain:"Information and Ideas",        skill:"Central Ideas and Details",  slug:"central-ideas-and-details", total:176,  sizes:[15,15,15,15,15,15,15,15,14,14,14,14],
+    { domain:"Information and Ideas",        skill:"Central Ideas and Details",  slug:"central-ideas-and-details", total:299,  sizes:[15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,14],
       desc:"Identify the central idea, claim, or most important detail in a text." },
-    { domain:"Information and Ideas",        skill:"Command of Evidence",        slug:"command-of-evidence",        total:176, sizes:[15,15,15,15,15,15,15,15,14,14,14,14],
+    { domain:"Information and Ideas",        skill:"Command of Evidence",        slug:"command-of-evidence",        total:299, sizes:[15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,14],
       desc:"Choose the textual or quantitative evidence that best supports a claim." },
-    { domain:"Information and Ideas",        skill:"Inferences",                 slug:"inferences",                 total:176,  sizes:[15,15,15,15,15,15,15,15,14,14,14,14],
+    { domain:"Information and Ideas",        skill:"Inferences",                 slug:"inferences",                 total:299,  sizes:[15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,14],
       desc:"Draw the logical conclusion that completes the text's reasoning." },
-    { domain:"Craft and Structure",          skill:"Words in Context",           slug:"words-in-context",           total:176, sizes:[15,15,15,15,15,15,15,15,14,14,14,14],
+    { domain:"Craft and Structure",          skill:"Words in Context",           slug:"words-in-context",           total:299, sizes:[15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,14],
       desc:"Determine the most logical word or phrase to complete the text." },
-    { domain:"Craft and Structure",          skill:"Text Structure and Purpose", slug:"text-structure-and-purpose", total:175, sizes:[15,15,15,15,15,15,15,14,14,14,14,14],
+    { domain:"Craft and Structure",          skill:"Text Structure and Purpose", slug:"text-structure-and-purpose", total:298, sizes:[15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,14,14],
       desc:"Analyze how a text is built and why the author made specific choices." },
-    { domain:"Craft and Structure",          skill:"Cross-Text Connections",     slug:"cross-text-connections",     total:175,  sizes:[15,15,15,15,15,15,15,14,14,14,14,14],
+    { domain:"Craft and Structure",          skill:"Cross-Text Connections",     slug:"cross-text-connections",     total:298,  sizes:[15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,14,14],
       desc:"Compare and relate the ideas presented across a pair of texts." },
-    { domain:"Expression of Ideas",          skill:"Rhetorical Synthesis",       slug:"rhetorical-synthesis",       total:175, sizes:[15,15,15,15,15,15,15,14,14,14,14,14],
+    { domain:"Expression of Ideas",          skill:"Rhetorical Synthesis",       slug:"rhetorical-synthesis",       total:297, sizes:[15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,14,14,14],
       desc:"Combine notes into a sentence that meets a specific rhetorical goal." },
     { domain:"Expression of Ideas",          skill:"Transitions",                slug:"transitions",                total:175, sizes:[15,15,15,15,15,15,15,14,14,14,14,14],
       desc:"Choose the transition word or phrase that best connects two ideas." },
@@ -658,21 +658,21 @@
       desc:"Apply correct grammar — verb agreement, pronouns, and modifiers." },
     // Counts and set sizes come from tools/build_bank.js (bank/build-report.json: drillSizes, mathDrillSizes).
     // Math (math:true): built by mathdrills.js from math_modules.js; these counts must match it.
-    { math:true, domain:"Algebra", skill:"Linear Equations in One Variable", slug:"linear-equations-in-one-variable", total:176, sizes:[15,15,15,15,15,15,15,15,14,14,14,14],
+    { math:true, domain:"Algebra", skill:"Linear Equations in One Variable", slug:"linear-equations-in-one-variable", total:299, sizes:[15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,14],
       desc:"Solve for x: one equation, one unknown." },
-    { math:true, domain:"Algebra", skill:"Linear Functions", slug:"linear-functions", total:173, sizes:[15,15,15,15,15,14,14,14,14,14,14,14],
+    { math:true, domain:"Algebra", skill:"Linear Functions", slug:"linear-functions", total:297, sizes:[15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,14,14,14],
       desc:"Read slope and intercept from equations, tables and graphs." },
     { math:true, domain:"Algebra", skill:"Linear Equations in Two Variables", slug:"linear-equations-in-two-variables", total:169, sizes:[16,16,16,16,15,15,15,15,15,15,15],
       desc:"Write and interpret equations like ax + by = c." },
-    { math:true, domain:"Algebra", skill:"Systems of Linear Equations", slug:"systems-of-two-linear-equations-in-two-variables", total:168, sizes:[16,16,16,15,15,15,15,15,15,15,15],
+    { math:true, domain:"Algebra", skill:"Systems of Linear Equations", slug:"systems-of-two-linear-equations-in-two-variables", total:294, sizes:[15,15,15,15,15,15,15,15,15,15,15,15,15,15,14,14,14,14,14,14],
       desc:"Solve two equations at once, and spot when there are no or infinite solutions." },
-    { math:true, domain:"Algebra", skill:"Linear Inequalities", slug:"linear-inequalities-in-one-or-two-variables", total:170, sizes:[16,16,16,16,16,15,15,15,15,15,15],
+    { math:true, domain:"Algebra", skill:"Linear Inequalities", slug:"linear-inequalities-in-one-or-two-variables", total:294, sizes:[15,15,15,15,15,15,15,15,15,15,15,15,15,15,14,14,14,14,14,14],
       desc:"Set up and solve inequalities, and read their graphs." },
-    { math:true, domain:"Advanced Math", skill:"Equivalent Expressions", slug:"equivalent-expressions", total:167, sizes:[16,16,15,15,15,15,15,15,15,15,15],
+    { math:true, domain:"Advanced Math", skill:"Equivalent Expressions", slug:"equivalent-expressions", total:293, sizes:[15,15,15,15,15,15,15,15,15,15,15,15,15,14,14,14,14,14,14,14],
       desc:"Rewrite, factor and expand expressions." },
-    { math:true, domain:"Advanced Math", skill:"Nonlinear Equations and Systems", slug:"nonlinear-equations-in-one-variable-and-systems-of-equations-in-two-variables", total:166, sizes:[16,15,15,15,15,15,15,15,15,15,15],
+    { math:true, domain:"Advanced Math", skill:"Nonlinear Equations and Systems", slug:"nonlinear-equations-in-one-variable-and-systems-of-equations-in-two-variables", total:294, sizes:[15,15,15,15,15,15,15,15,15,15,15,15,15,15,14,14,14,14,14,14],
       desc:"Quadratics, radicals, rational equations and nonlinear systems." },
-    { math:true, domain:"Advanced Math", skill:"Nonlinear Functions", slug:"nonlinear-functions", total:168, sizes:[16,16,16,15,15,15,15,15,15,15,15],
+    { math:true, domain:"Advanced Math", skill:"Nonlinear Functions", slug:"nonlinear-functions", total:293, sizes:[15,15,15,15,15,15,15,15,15,15,15,15,15,14,14,14,14,14,14,14],
       desc:"Quadratic and exponential functions and their graphs." },
     { math:true, domain:"Problem-Solving and Data Analysis", skill:"Ratios, Rates, and Units", slug:"ratios-rates-proportional-relationships-and-units", total:170, sizes:[16,16,16,16,16,15,15,15,15,15,15],
       desc:"Proportions, unit rates and unit conversions." },

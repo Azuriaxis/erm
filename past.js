@@ -38,13 +38,19 @@
     return loading;
   }
 
-  // The whole question bank was replaced on this date (tools/build_bank.js). Modules kept their names but hold new
-  // questions, so a result from before it no longer marks one as done. (Old results stay in Previous Scores.)
-  var BANK_AT = '2026-12-23T11:30:00.000Z';
+  // The questions were replaced on these dates (tools/build_bank.js). Modules kept their names but hold new questions,
+  // so a result from before then no longer marks one as done. (Old results stay in Previous Scores.)
+  // The drills in SAME_DRILLS did not change in the second round (new questions for 14 skills), so they use the first date.
+  var BANK_AT = '2027-01-01T14:45:00.000Z', FIRST_BANK_AT = '2026-12-23T11:30:00.000Z';
+  var SAME_DRILLS = ["Transitions","Boundaries","Form, Structure, and Sense","Linear Equations in Two Variables","Ratios, Rates, and Units","Percentages","One-Variable Data","Two-Variable Data and Scatterplots","Probability","Sample Statistics and Margin of Error","Statistical Claims","Area and Volume","Lines, Angles, and Triangles","Right Triangles and Trigonometry","Circles"];
+  function bankAt(sec, title) {
+    return sec === 'drills' && SAME_DRILLS.indexOf(title.split(' · ')[0]) >= 0 ? FIRST_BANK_AT : BANK_AT;
+  }
   function find(sec, type, title) {
     if (!results) return null;
     var cut = (scr()[sec] || {}).at, best = null;
-    if (sec !== 'dojo' && (!cut || cut < BANK_AT)) cut = BANK_AT; // Desmos Dojo kept its questions
+    var since = bankAt(sec, title);
+    if (sec !== 'dojo' && (!cut || cut < since)) cut = since; // Desmos Dojo kept its questions
     results.forEach(function (r) {
       if (r.title !== title || (type && r.type !== type)) return;
       if (cut && r.date && r.date < cut) return;
