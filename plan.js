@@ -13,8 +13,8 @@
      Plan.setTestPlan(plan)  admin only: puts this browser on a plan for testing (admin.html)
 
    Free limits (SATLab Pro has none):
-     Plan.testLocked(n)      practice tests: Math, Writing, Full and Adaptive tests 1–5 are open
-     Plan.drillLocked(n)     Topical Drills: modules / sets 1–3 of every skill are open
+     Plan.testLocked(n)      practice tests: Math, Writing, Full and Adaptive tests 1–7 are open
+     Plan.drillLocked(n)     Topical Drills: modules / sets 1–7 of every skill are open
      Plan.gameNextAt()       SAT Games, one game a day: null if a game can start now, else the Date it opens
                              (7:00 local time after the last game started)
      Plan.useGame()          call when a game starts
@@ -41,7 +41,7 @@
   var STORE_KEY = 'sat-store';   // { ready, plans, at }
   var PLAN_FRESH = 5 * 60000, STORE_FRESH = 30 * 60000;
   var GAME_KEY = 'sat-game-last';
-  var FREE_TESTS = 5, FREE_DRILL_SETS = 3, GAME_RESET_HOUR = 7;
+  var FREE_TESTS = 7, FREE_DRILL_SETS = 7, GAME_RESET_HOUR = 7;
   // SHA-256 of the admin's email, so the address itself isn't published in the site's code.
   var ADMIN_SHA256 = '2f41ff8131a14fa60c632276c0cd7b7e9411caf00e92373f04bc93dfecded19a';
   var PLANS = {
@@ -172,10 +172,10 @@
     el.classList.remove('hidden', 'gone');
     el.innerHTML = '<div class="pl-page" role="status">' + soonHTML() + (storeOpen()
       ? '<h2>This set is part of SATLab Pro</h2>' +
-        '<p>Free includes Practice Tests 1–5 and the first 3 sets of every Topical Drill skill. SATLab Pro opens all the rest.</p>' +
+        '<p>Free includes Practice Tests 1–7 and the first 7 sets of every Topical Drill skill. SATLab Pro opens all the rest.</p>' +
         '<div class="pl-acts"><a class="pl-back pl-go" href="premium.html">See SATLab Pro</a>' + back + '</div>'
       : '<h2>This set isn’t open yet</h2>' +
-        '<p>For now, Practice Tests 1–5 and the first 3 sets of every Topical Drill skill are open.</p>' + back) + '</div>';
+        '<p>For now, Practice Tests 1–7 and the first 7 sets of every Topical Drill skill are open.</p>' + back) + '</div>';
   }
 
   // Locked items: a grey layer over the item, with the badge on top.

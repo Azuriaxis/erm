@@ -68,7 +68,7 @@
   </nav>
   <div class="sb-foot">Not affiliated with College Board</div>
 </aside>
-<script src="sidebar.js?v=16"></script>
+<script src="sidebar.js?v=17"></script>
 
 <!-- HOME -->
 <div id="home" class="page active">
@@ -459,7 +459,7 @@
   <footer class="site-footer"><div class="footer-copy"><img class="wm on-light" src="brand/satlab-wordmark.svg" alt="SATLab" width="54" height="17" /><img class="wm on-dark" src="brand/satlab-wordmark-white.svg" alt="SATLab" width="54" height="17" /><span>2025–2026</span></div><div class="footer-note">Not affiliated with College Board</div></footer>
 </div>
 
-<script src="plan.js?v=3"></script>
+<script src="plan.js?v=4"></script>
 <script src="past.js?v=3"></script>
 <script src="desmosdojo.js?v=1"></script>
 <script>
@@ -470,7 +470,7 @@
   };
 
   const MODS = ['1A', '1B', '2A', '2B'];
-  // Free plan (plan.js): Practice Tests 1–5 of each list are open; the rest are greyed out with "Coming soon".
+  // Free plan (plan.js): Practice Tests 1–7 of each list are open; the rest are greyed out with "Coming soon".
   const locked = n => !!(window.Plan && Plan.testLocked(n));
   const rowOpen = (n, onclick) => locked(n) ? 'class="test-row pl-locked" aria-disabled="true"' : `class="test-row" onclick="${onclick}"`;
   const rowSoon = n => locked(n) ? Plan.soonHTML() : '<div class="test-arrow" aria-hidden="true"></div>'; // the badge takes the arrow's place
@@ -792,7 +792,7 @@
       const m = idx + 1;
       const mins = Math.max(1, Math.round(size * (isMath ? 35 / 22 : 32 / 27)));
       const past = isMath ? Past.attr('drills', 'math', `${curDrillTopic.skill} · Set ${m}`) : Past.attr('drills', 'drill', `${curDrillTopic.skill} · Module ${m}`);
-      // Free plan (plan.js): the first 3 sets of each skill are open; the rest are greyed out with "Coming soon".
+      // Free plan (plan.js): the first 7 sets of each skill are open; the rest are greyed out with "Coming soon".
       const lk = !!(window.Plan && Plan.drillLocked(m));
       return `<div ${lk ? 'class="mod-card pl-locked" aria-disabled="true"' : `class="mod-card" onclick="launchDrill(${m})"`} data-past="${past}">
         <div class="mod-card-top"><div class="mod-arrow" aria-hidden="true"></div></div>

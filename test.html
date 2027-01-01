@@ -275,7 +275,7 @@ window.SATReportContext = () => ({ module: contextLabel });
 
 // ── Load the questions (from this site's own files) ─────────────
 async function initTest() {
-  // Free plan (plan.js): Practice Tests 1–5 only.
+  // Free plan (plan.js): Practice Tests 1–7 only.
   const lockN = /^test(\d+)$/.exec(testId);
   if (lockN && window.Plan && Plan.testLocked(lockN[1])) { Plan.showLocked(document.getElementById('loading-screen'), 'index.html#english'); return; }
   let rawQuestions;
@@ -1258,7 +1258,7 @@ function openReport() {
 }
 </script>
 <script src="auth.js"></script>
-<script src="plan.js?v=3"></script>
+<script src="plan.js?v=4"></script>
 <script src="report.js"></script>
 <script src="kbd.js"></script>
 </body>
