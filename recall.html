@@ -252,6 +252,8 @@ const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'
 const $ = id => document.getElementById(id);
 
 window.addEventListener('load', async () => {
+  // Free plan (plan.js): the first 7 sets of each skill only.
+  if (window.Plan && Plan.recallLocked(setNum)) { Plan.showLocked($('loading'), BACK_URL); return; }
   if (typeof RECALL_DF === 'undefined') { $('load-lbl').textContent = 'Couldn’t load the question bank. Check your connection and reload.'; return; }
   let set = (window.RECALL_SET || []).filter(q => window.RWGraphs ? RWGraphs.candidate(q) : !q.unusable);
   if (window.RWGraphs) { const lost = await RWGraphs.fill(set); set = set.filter(q => !lost.includes(q.id)); } // graphs only the server has
@@ -658,6 +660,7 @@ function passageHTML(q) {
 <script src="rwgraphs.js?v=1"></script>
 <script src="past.js?v=3"></script>
 <script src="auth.js"></script>
+<script src="plan.js?v=5"></script>
 <script src="report.js"></script>
 </body>
 </html>

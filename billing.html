@@ -158,7 +158,7 @@
   <link rel="stylesheet" href="theme.css?v=9" />
   <link rel="stylesheet" href="motion.css?v=1" />
   <script src="motion.js?v=2" defer></script>
-  <script src="sidebar.js?v=17"></script>
+  <script src="sidebar.js?v=18"></script>
   <script src="kbd.js"></script>
 </head>
 <body>
@@ -262,7 +262,7 @@
 </div>
 
 <script src="auth.js"></script>
-<script src="plan.js?v=4"></script>
+<script src="plan.js?v=5"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -279,7 +279,7 @@
     $('bl-plan').textContent = Plan.info(plan).name;
     btn.hidden = true; pill.hidden = true;
     if (plan === 'free') {
-      $('bl-plan-line').textContent = 'Bản miễn phí: Practice Test 1–7, bảy bộ đầu của mỗi kỹ năng Topical Drill và một ván Word Defense mỗi ngày.';
+      $('bl-plan-line').textContent = 'Bản miễn phí: Practice Test 1–7, bảy bộ đầu của mỗi danh sách Topical Drill, Active Recall và Hard Question Bank, và một ván Word Defense mỗi ngày.';
       if (onSale) { btn.hidden = false; btn.href = 'premium.html'; btn.textContent = 'Nâng cấp lên ' + o.name; }
       return;
     }

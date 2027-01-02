@@ -69,7 +69,7 @@
   </nav>
   <div class="sb-foot">Not affiliated with College Board</div>
 </aside>
-<script src="sidebar.js?v=17"></script>
+<script src="sidebar.js?v=18"></script>
 
 <!-- HOME -->
 <div id="home" class="page active">
@@ -460,7 +460,7 @@
   <footer class="site-footer"><div class="footer-copy"><img class="wm on-light" src="brand/satlab-wordmark.svg" alt="SATLab" width="54" height="17" /><img class="wm on-dark" src="brand/satlab-wordmark-white.svg" alt="SATLab" width="54" height="17" /><span>2025–2026</span></div><div class="footer-note">Not affiliated with College Board</div></footer>
 </div>
 
-<script src="plan.js?v=4"></script>
+<script src="plan.js?v=5"></script>
 <script src="past.js?v=3"></script>
 <script src="desmosdojo.js?v=1"></script>
 <script>
@@ -561,10 +561,12 @@
       return '<div class="tests-list">' + sets.map((set, i) => {
         const q = new URLSearchParams({ test: 'hard', label: skill ? `Hard · ${skill}` : 'Hard Question Bank', module: String(i + 1) });
         if (skill) q.set('skill', skill);
-        return `<a class="test-row" href="${S.file}?${q}" data-past="${Past.attr('hard', key === 'rw' ? 'english' : 'math', `${q.get('label')} · Set ${i + 1}`)}">
+        // Free plan (plan.js): the first 7 sets of each list are open; the rest are greyed out with the Pro badge.
+        const lk = !!(window.Plan && Plan.hardLocked(i + 1));
+        return `<a ${lk ? 'class="test-row pl-locked" aria-disabled="true"' : `class="test-row" href="${S.file}?${q}"`} data-past="${Past.attr('hard', key === 'rw' ? 'english' : 'math', `${q.get('label')} · Set ${i + 1}`)}">
           <div class="test-info pe-slot"><div class="test-name">Hard ${skill ? esc(skill) : S.subject} · Set ${i + 1}</div>
             <div class="test-detail">${set.length} questions · ~${Math.round(set.length * S.mins)} min · ${skill ? S.subject : domainMix(set)}</div></div>
-          <div class="test-right"><div class="test-arrow" aria-hidden="true"></div></div>
+          <div class="test-right">${lk ? Plan.soonHTML() : '<div class="test-arrow" aria-hidden="true"></div>'}</div>
         </a>`;
       }).join('') + '</div>';
     }
@@ -749,10 +751,12 @@
     const ORDER = ['inferences','central-ideas-and-details','command-of-evidence','text-structure-and-purpose','cross-text-connections','words-in-context'];
     document.getElementById('recall-sets').innerHTML = ORDER.map(slug => {
       const t = DRILL_TOPICS.find(x => x.slug === slug); if (!t) return '';
+      // Free plan (plan.js): the first 7 sets of each skill are open; the rest are greyed out with the Pro badge.
+      const lk = i => !!(window.Plan && Plan.recallLocked(i + 1));
       return `<h2 class="sec-label">${t.skill}</h2><div class="tests-list">` + t.sizes.map((n, i) =>
-        `<div class="test-row" onclick="window.location.href='recall.html?skill=${slug}&set=${i+1}'" data-past="${Past.attr('recall', 'recall', `Active Recall · ${t.skill} · Set ${i+1}`)}">
+        `<div ${lk(i) ? 'class="test-row pl-locked" aria-disabled="true"' : `class="test-row" onclick="window.location.href='recall.html?skill=${slug}&set=${i+1}'"`} data-past="${Past.attr('recall', 'recall', `Active Recall · ${t.skill} · Set ${i+1}`)}">
           <div class="test-info pe-slot"><div class="test-name">${t.skill} · Set ${i+1}</div><div class="test-detail">${recallCount(t, i, n)} passages · read, recall, compare · ~${Math.round(n*2)} min</div></div>
-          <div class="test-right"><div class="test-arrow" aria-hidden="true"></div></div>
+          <div class="test-right">${lk(i) ? Plan.soonHTML() : '<div class="test-arrow" aria-hidden="true"></div>'}</div>
         </div>`).join('') + '</div>';
     }).join('');
   })();
