@@ -406,12 +406,12 @@
 </div>
 
 <script src="https://www.desmos.com/api/v1.10/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
-<script src="math_modules.js?v=2"></script>
-<script src="math_text.js?v=2"></script>
-<script src="math_explain.js?v=2"></script>
+<script src="math_modules.js?v=3"></script>
+<script src="math_text.js?v=3"></script>
+<script src="math_explain.js?v=3"></script>
 <script src="hardbank.js?v=2"></script>
 <script src="mathdrills.js?v=2"></script>
-<script src="past.js?v=2"></script>
+<script src="past.js?v=3"></script>
 <script>if (new URLSearchParams(location.search).get('test') === 'dojo') document.write('<script src="desmosdojo.js?v=1"><\/script><script src="dojobank.js?v=1"><\/script>');</script>
 <script src="exam.js?v=1"></script>
 <script src="coach.js?v=1"></script>
@@ -466,10 +466,10 @@ const MX_ICON = {
 document.querySelectorAll('.mx-ico[data-mx-icon]').forEach(el => { el.innerHTML = MX_ICON[el.dataset.mxIcon]; el.style.display = 'inline-flex'; });
 
 window.addEventListener('load', () => {
-  // Free plan (plan.js): Practice Tests 1–5, and the first 3 sets of each drill skill.
+  // Free plan (plan.js): Practice Tests 1–7, the first 7 sets of each drill skill, and the first 2 sets of each Hard Question Bank list.
   const lockN = /^mathtest(\d+)$/.exec(testId);
-  if (window.Plan && ((lockN && Plan.testLocked(lockN[1])) || (DRILL_MODE && Plan.drillLocked(modId)))) {
-    Plan.showLocked(document.getElementById('loading'), DRILL_MODE ? 'index.html#drills' : 'index.html#math');
+  if (window.Plan && ((lockN && Plan.testLocked(lockN[1])) || (DRILL_MODE && Plan.drillLocked(modId)) || (HARD_MODE && Plan.hardLocked(modId)))) {
+    Plan.showLocked(document.getElementById('loading'), DRILL_MODE ? 'index.html#drills' : HARD_MODE ? 'index.html#hard' : 'index.html#math');
     return;
   }
   if (typeof MATH_MODULES === 'undefined') {
@@ -1029,7 +1029,7 @@ Exam.initDivider(document.getElementById('divider'), document.getElementById('fr
 document.getElementById('divider').setAttribute('aria-label', 'Resize the directions and question panes');
 </script>
 <script src="auth.js"></script>
-<script src="plan.js?v=3"></script>
+<script src="plan.js?v=5"></script>
 <script src="report.js"></script>
 <script src="kbd.js"></script>
 </body>

@@ -13,8 +13,11 @@
      Plan.setTestPlan(plan)  admin only: puts this browser on a plan for testing (admin.html)
 
    Free limits (SATLab Pro has none):
-     Plan.testLocked(n)      practice tests: Math, Writing, Full and Adaptive tests 1–5 are open
-     Plan.drillLocked(n)     Topical Drills: modules / sets 1–3 of every skill are open
+     Plan.testLocked(n)      practice tests: Math, Writing, Full and Adaptive tests 1–7 are open
+     Plan.drillLocked(n)     Topical Drills: modules / sets 1–7 of every skill are open
+     Plan.recallLocked(n)    Active Recall: sets 1–7 of every skill are open
+     Plan.hardLocked(n)      Hard Question Bank: sets 1–2 of every list are open (a subject's "All skills"
+                             list, or that subject narrowed to one skill: set numbers count within the list)
      Plan.gameNextAt()       SAT Games, one game a day: null if a game can start now, else the Date it opens
                              (7:00 local time after the last game started)
      Plan.useGame()          call when a game starts
@@ -41,7 +44,7 @@
   var STORE_KEY = 'sat-store';   // { ready, plans, at }
   var PLAN_FRESH = 5 * 60000, STORE_FRESH = 30 * 60000;
   var GAME_KEY = 'sat-game-last';
-  var FREE_TESTS = 5, FREE_DRILL_SETS = 3, GAME_RESET_HOUR = 7;
+  var FREE_TESTS = 7, FREE_DRILL_SETS = 7, FREE_RECALL_SETS = 7, FREE_HARD_SETS = 2, GAME_RESET_HOUR = 7;
   // SHA-256 of the admin's email, so the address itself isn't published in the site's code.
   var ADMIN_SHA256 = '2f41ff8131a14fa60c632276c0cd7b7e9411caf00e92373f04bc93dfecded19a';
   var PLANS = {
@@ -143,6 +146,8 @@
   // ── Free limits ────────────────────────────────────────────────
   function testLocked(n) { n = parseInt(n, 10); return !has('pro') && n > FREE_TESTS; }
   function drillLocked(n) { n = parseInt(n, 10); return !has('pro') && n > FREE_DRILL_SETS; }
+  function recallLocked(n) { n = parseInt(n, 10); return !has('pro') && n > FREE_RECALL_SETS; }
+  function hardLocked(n) { n = parseInt(n, 10); return !has('pro') && n > FREE_HARD_SETS; }
 
   // The first 7:00 local time after `from` (a game started at 3:00 opens again at 7:00 that morning).
   function nextReset(from) {
@@ -172,10 +177,10 @@
     el.classList.remove('hidden', 'gone');
     el.innerHTML = '<div class="pl-page" role="status">' + soonHTML() + (storeOpen()
       ? '<h2>This set is part of SATLab Pro</h2>' +
-        '<p>Free includes Practice Tests 1–5 and the first 3 sets of every Topical Drill skill. SATLab Pro opens all the rest.</p>' +
+        '<p>Free includes Practice Tests 1–7, sets 1–7 of every Topical Drill and Active Recall skill, and sets 1–2 of every Hard Question Bank list. SATLab Pro opens all the rest.</p>' +
         '<div class="pl-acts"><a class="pl-back pl-go" href="premium.html">See SATLab Pro</a>' + back + '</div>'
       : '<h2>This set isn’t open yet</h2>' +
-        '<p>For now, Practice Tests 1–5 and the first 3 sets of every Topical Drill skill are open.</p>' + back) + '</div>';
+        '<p>For now, Practice Tests 1–7, sets 1–7 of every Topical Drill and Active Recall skill, and sets 1–2 of every Hard Question Bank list are open.</p>' + back) + '</div>';
   }
 
   // Locked items: a grey layer over the item, with the badge on top.
@@ -283,7 +288,8 @@
   window.Plan = {
     get: get, has: has, info: info, until: until, refresh: refresh, config: config, storeOpen: storeOpen, payApi: PAY_API,
     ask: ask, savePlan: savePlan, isAdmin: isAdmin, isAdminCached: isAdminCached, setTestPlan: setTestPlan, testPlanSetAt: testPlanSetAt,
-    testLocked: testLocked, drillLocked: drillLocked, gameNextAt: gameNextAt, useGame: useGame, soonHTML: soonHTML, showLocked: showLocked,
-    FREE_TESTS: FREE_TESTS, FREE_DRILL_SETS: FREE_DRILL_SETS
+    testLocked: testLocked, drillLocked: drillLocked, recallLocked: recallLocked, hardLocked: hardLocked, gameNextAt: gameNextAt, useGame: useGame, soonHTML: soonHTML, showLocked: showLocked,
+    FREE_TESTS: FREE_TESTS, FREE_DRILL_SETS: FREE_DRILL_SETS, FREE_RECALL_SETS: FREE_RECALL_SETS,
+    FREE_HARD_SETS: FREE_HARD_SETS
   };
 })();

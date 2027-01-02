@@ -627,14 +627,14 @@
 </div>
 
 <script src="https://www.desmos.com/api/v1.10/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
-<script src="questionbank.js?v=2"></script>
-<script src="math_modules.js?v=2"></script>
-<script src="math_text.js?v=2"></script>
-<script src="math_explain.js?v=2"></script>
+<script src="questionbank.js?v=3"></script>
+<script src="math_modules.js?v=3"></script>
+<script src="math_text.js?v=3"></script>
+<script src="math_explain.js?v=3"></script>
 <script src="rworder.js?v=2"></script>
-<script src="rwfixes.js?v=6"></script>
+<script src="rwfixes.js?v=7"></script>
 <script src="rwgraphs.js?v=1"></script>
-<script src="past.js?v=2"></script>
+<script src="past.js?v=3"></script>
 <script>if (typeof QUESTION_BANK !== "undefined") for (const k in QUESTION_BANK) QUESTION_BANK[k].forEach(RWFix.apply);</script>
 <script src="exam.js?v=1"></script>
 <script>
@@ -856,7 +856,7 @@ function buildMathModule(rng, excludeIds, mix) {
 
 // ── Initialize all sections ──
 async function initFullTest() {
-  // Free plan (plan.js): Full and Adaptive Tests 1–5 only.
+  // Free plan (plan.js): Full and Adaptive Tests 1–7 only.
   if (window.Plan && Plan.testLocked(fullTestNum)) {
     Plan.showLocked(document.getElementById('loading-screen'), ADAPTIVE ? 'index.html#adaptive' : 'index.html#fulltests');
     return;
@@ -2316,7 +2316,7 @@ async function showFinalReport() {
 
 </script>
 <script src="auth.js"></script>
-<script src="plan.js?v=3"></script>
+<script src="plan.js?v=5"></script>
 <script src="report.js"></script>
 </body>
 </html>

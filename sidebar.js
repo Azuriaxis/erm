@@ -134,7 +134,7 @@
   // further down the page (e.g. the 4 MB question bank) to download.
   function mount() { document.body.insertBefore(el, document.body.firstChild); }
   // plan.js adds the SATLab Pro and Admin links to this sidebar, and knows the account's plan.
-  if (!window.Plan) { var ps = document.createElement('script'); ps.src = 'plan.js?v=3'; document.head.appendChild(ps); }
+  if (!window.Plan) { var ps = document.createElement('script'); ps.src = 'plan.js?v=5'; document.head.appendChild(ps); }
   if (document.body) mount();
   else new MutationObserver(function (_, obs) {
     if (document.body) { obs.disconnect(); mount(); }

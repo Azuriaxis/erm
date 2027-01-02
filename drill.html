@@ -214,8 +214,8 @@
   </div>
 </div>
 
-<script src="rwfixes.js?v=6"></script>
-<script src="past.js?v=2"></script>
+<script src="rwfixes.js?v=7"></script>
+<script src="past.js?v=3"></script>
 <script>(function(){ var p = new URLSearchParams(location.search); RWFix.load((p.get('topic') || 'words-in-context') + '_' + (p.get('module') || '1')); })();</script>
 <script src="exam.js?v=1"></script>
 <script src="coach.js?v=1"></script>
@@ -260,7 +260,7 @@ window.SATReportContext = () => ({ module: contextLabel });
 
 // ── Load the questions (from this site's own files) ─────────────
 async function initTest() {
-  // Free plan (plan.js): the first 3 modules of each skill only.
+  // Free plan (plan.js): the first 7 modules of each skill only.
   if (window.Plan && Plan.drillLocked(moduleNum)) { Plan.showLocked(document.getElementById('loading-screen'), 'index.html#drills'); return; }
   // Drill sets come with the site: rw/<set key>.js (built by tools/build_bank.js, loaded above by RWFix.load),
   // answers included, so a set is graded in the browser.
@@ -1189,7 +1189,7 @@ function openReport() {
 }
 </script>
 <script src="auth.js"></script>
-<script src="plan.js?v=3"></script>
+<script src="plan.js?v=5"></script>
 <script src="report.js"></script>
 <script src="kbd.js"></script>
 </body>
