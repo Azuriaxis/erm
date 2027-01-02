@@ -279,7 +279,7 @@ async function initTest() {
   // Free plan (plan.js): Practice Tests 1–7 only.
   const lockN = /^test(\d+)$/.exec(testId);
   if (lockN && window.Plan && Plan.testLocked(lockN[1])) { Plan.showLocked(document.getElementById('loading-screen'), 'index.html#english'); return; }
-  // …and the first 7 sets of each Hard Question Bank list.
+  // …and the first 2 sets of each Hard Question Bank list.
   if (HARD_MODE && window.Plan && Plan.hardLocked(moduleId)) { Plan.showLocked(document.getElementById('loading-screen'), 'index.html#hard'); return; }
   let rawQuestions;
   if (HARD_MODE) {

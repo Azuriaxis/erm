@@ -561,7 +561,7 @@
       return '<div class="tests-list">' + sets.map((set, i) => {
         const q = new URLSearchParams({ test: 'hard', label: skill ? `Hard · ${skill}` : 'Hard Question Bank', module: String(i + 1) });
         if (skill) q.set('skill', skill);
-        // Free plan (plan.js): the first 7 sets of each list are open; the rest are greyed out with the Pro badge.
+        // Free plan (plan.js): the first 2 sets of each list are open; the rest are greyed out with the Pro badge.
         const lk = !!(window.Plan && Plan.hardLocked(i + 1));
         return `<a ${lk ? 'class="test-row pl-locked" aria-disabled="true"' : `class="test-row" href="${S.file}?${q}"`} data-past="${Past.attr('hard', key === 'rw' ? 'english' : 'math', `${q.get('label')} · Set ${i + 1}`)}">
           <div class="test-info pe-slot"><div class="test-name">Hard ${skill ? esc(skill) : S.subject} · Set ${i + 1}</div>

@@ -466,7 +466,7 @@ const MX_ICON = {
 document.querySelectorAll('.mx-ico[data-mx-icon]').forEach(el => { el.innerHTML = MX_ICON[el.dataset.mxIcon]; el.style.display = 'inline-flex'; });
 
 window.addEventListener('load', () => {
-  // Free plan (plan.js): Practice Tests 1–7, and the first 7 sets of each drill skill and of each Hard Question Bank list.
+  // Free plan (plan.js): Practice Tests 1–7, the first 7 sets of each drill skill, and the first 2 sets of each Hard Question Bank list.
   const lockN = /^mathtest(\d+)$/.exec(testId);
   if (window.Plan && ((lockN && Plan.testLocked(lockN[1])) || (DRILL_MODE && Plan.drillLocked(modId)) || (HARD_MODE && Plan.hardLocked(modId)))) {
     Plan.showLocked(document.getElementById('loading'), DRILL_MODE ? 'index.html#drills' : HARD_MODE ? 'index.html#hard' : 'index.html#math');
